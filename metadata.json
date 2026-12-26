@@ -1,0 +1,6 @@
+{
+  "name": "Quantum Analyzer QRMA 999",
+  "description": "Aplikasi edukasi skrining kesehatan 12 organ dengan laporan dua kolom satu layar, pemindaian vital interaktif, riwayat lokal, dan proyek desktop Windows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
