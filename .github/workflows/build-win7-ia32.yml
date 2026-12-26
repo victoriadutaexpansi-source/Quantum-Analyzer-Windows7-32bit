@@ -1,0 +1,44 @@
+
+name: Build Quantum Analyzer Windows 7 32-bit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract source ZIP
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem -Filter "Quantum-Analyzer-Windows7-32bit-source.zip" | Select-Object -First 1
+          if (-not $zip) { throw "Source ZIP tidak ditemukan" }
+          Expand-Archive $zip.FullName -DestinationPath "$env:GITHUB_WORKSPACE/source" -Force
+
+      - name: Setup Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Build application
+        shell: pwsh
+        run: |
+          cd source/Qrma-Vdx-999-main
+          npm install
+          npm run build
+          cd windows
+          npm install
+          npm run dist:win
+
+      - name: Upload Windows 32-bit EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Quantum-Analyzer-Windows7-32bit
+          path: source/Qrma-Vdx-999-main/windows/release/*.exe
